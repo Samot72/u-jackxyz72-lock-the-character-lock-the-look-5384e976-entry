@@ -1,25 +1,19 @@
-"""Locked Look: a reusable AI-video formula that keeps one animated
-character (and one voice) identical in every shot.
-
-Running this program writes the formula to /output/entry.txt.
-The text is 984 characters, inside the 1,000-character gate.
-"""
+"""Locked Look: write the character-consistency formula to /output/entry.txt."""
 
 import os
 
-FORMULA = """LOCKED LOOK (swap [])
-1 SHEET: [Pip,9,slight], face [round/amber eyes], hair [bob #20242E], skin [#C68863], outfit [mustard coat #E3A008,teal scarf], palette [3#hex], proportions [1:4], red satchel. Front/side/back+6 faces+4 poses; approve ONE, never redesign.
-2 SHOT: '[sheet]+[name] [action/emotion], [wardrobe/prop], [set+palette], [shot/camera/lens], [light], [style], seed [42], char-ref high. Negative: new face/hair/outfit, extra fingers, morph, text.'
-3 LOCK: same seed family+ref/LoRA/adapter; fixed wardrobe/prop/set; storyboard+first/last frames; match action/eyeline cuts; 1 variable/retry.
-4 SOUND: 1 voice [age/timbre/accent/pace], same actor/TTS; ~2.5 words/s, pauses marked; dialogue first, phoneme lip-sync, frame-check close-ups; ambience -24dB, music ducked, SFX on contact.
-5 FINISH: 2x upscale, 24fps interpolate, deflicker, inpaint hands/eyes, colour-match; 1080x1920/16:9 H.264, -14 LUFS. Drift/voice/lips/flicker/prop gone? Regen shot: same seed, stronger ref."""
+FORMULA = """LOCKED LOOK - one character, every shot
+1 SHEET first. Pip (original): round face, copper bob #B45A32, teal eyes #1F7A72, mustard coat #E3A72F, navy scarf #22355C, 3-heads-tall, brass key. Front/side/back + 6 expressions; sheet is law.
+2 SHOT: "[sheet ref] Pip + [action] + [place], [wide/medium/close], 35mm, window light, flat gouache, thick outline." Negative: extra fingers, new outfit, changed hair, text, morphing face.
+3 CONTINUITY: same seed family; sheet as reference every shot (LoRA/adapter if supported, 0.7); coat/scarf/key fixed; reuse set plates; last frame -> next first; cut on movement.
+4 SOUND: one voice (warm alto, slight rasp, 150 wpm); record dialogue BEFORE animating; phoneme lip-sync; room tone; music -18 dB under speech; max 3 SFX/shot.
+5 FINISH/QC: upscale x2, 12->24 fps, deflicker, inpaint hands/props, 1080p H.264, -14 LUFS. Shot vs sheet: any face/hair/outfit/prop drift = regenerate that shot only. Trouble: flicker=lower motion; drift=raise ref weight."""
 
 
 def main() -> None:
-    # The grader reads exactly this file; nothing else is printed.
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(FORMULA)
+        fh.write(FORMULA + "\n")
     print(FORMULA)
 
 
